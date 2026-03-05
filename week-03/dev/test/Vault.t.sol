@@ -58,7 +58,7 @@ contract Attacker {
         if (attackCount < 5 && address(vault).balance >= attackAmount) {
             attackCount++;
             console.log("Reentrancy attempt:", attackCount);
-            vault.withdraw(attackAmount);
+            try vault.withdraw(attackAmount) {} catch {}
         }
     }
 
@@ -310,10 +310,11 @@ contract VaultSecureTest is Test {
         );
 
         // Attacker는 자신이 입금한 1 ETH만 돌려받음
-        // 10 ETH (초기) - 1 ETH (입금) + 1 ETH (정상 출금) = 10 ETH
+        // 10 ETH (초기) + 1 ETH (테스트에서 전송) = 11 ETH
+        // attack()에서 1 ETH 입금 후 1 ETH 정상 출금하므로 순 변화 없음
         assertEq(
             address(attacker).balance,
-            attackerBalanceBefore,
+            attackerBalanceBefore + 1 ether,
             "Attacker should only get back their deposited amount"
         );
 
@@ -424,7 +425,7 @@ contract AttackerForVault {
     receive() external payable {
         if (attackCount < 10 && address(vault).balance >= 1 ether) {
             attackCount++;
-            vault.withdraw(1 ether);
+            try vault.withdraw(1 ether) {} catch {}
         }
     }
 }
