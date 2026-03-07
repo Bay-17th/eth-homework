@@ -83,6 +83,17 @@ contract VaultSecure {
     /// @dev 사용자별 예치금 잔액
     mapping(address => uint256) public balances;
 
+    /// @dev 재진입 방지 잠금
+    bool private _locked;
+
+    /// @dev 재진입 방지 modifier (OpenZeppelin nonReentrant와 동일한 방식)
+    modifier nonReentrant() {
+        require(!_locked, "ReentrancyGuard: reentrant call");
+        _locked = true;
+        _;
+        _locked = false;
+    }
+
     // ============================================
     // 이벤트
     // ============================================
@@ -99,33 +110,25 @@ contract VaultSecure {
 
     /// @notice ETH를 Vault에 예치합니다
     /// @dev msg.value만큼 예치하고 Deposited 이벤트를 발생시킵니다
-    ///
-    /// TODO: deposit() 함수를 구현하세요
-    /// - msg.value를 balances[msg.sender]에 추가
-    /// - Deposited 이벤트 발생
-    ///
-    /// 힌트: Vault.sol의 deposit()과 동일하게 구현하면 됩니다
+
     function deposit() public payable {
-        // TODO: 구현하세요
+        balances[msg.sender] += msg.value;
+        emit Deposited(msg.sender, msg.value);
     }
 
     /// @notice 예치한 ETH를 출금합니다
     /// @param amount 출금할 ETH 양 (wei 단위)
-    ///
-    /// TODO: withdraw(uint256 amount) 함수를 구현하세요
-    /// - 재진입 공격에 안전하게 구현
-    /// - CEI 패턴 또는 ReentrancyGuard 사용
-    ///
-    /// 필수 요소:
-    /// 1. 잔액 확인 (require)
-    /// 2. 잔액 차감 (balances 업데이트)
-    /// 3. ETH 전송 (call)
-    /// 4. Withdrawn 이벤트 발생
-    ///
-    /// CEI 패턴 사용 시 순서: Checks -> Effects -> Interactions
-    /// ReentrancyGuard 사용 시: nonReentrant modifier 추가
-    function withdraw(uint256 amount) public {
-        // TODO: 구현하세요
+    /// @dev CEI 패턴 + nonReentrant modifier로 재진입 공격 방어
+    function withdraw(uint256 amount) public nonReentrant {
+        // 1. Checks: 출금 요청금액이 잔액보다 크면 거부
+        require(balances[msg.sender] >= amount, "Insufficient balance");
+        // 2. Effects: ETH 보내기 전에 잔액을 차감
+        balances[msg.sender] -= amount;
+        // 3. Interactions: 실제로 ETH를 보내는 코드
+        (bool success, ) = msg.sender.call{value: amount}("");
+        require(success, "Transfer failed");
+        // 4. Withdrawn 출금 이벤트 기록
+        emit Withdrawn(msg.sender, amount);
     }
 
     // ============================================
