@@ -18,6 +18,9 @@ lcov.info
 # Broadcast (keep testnet, ignore local)
 broadcast/*/*/**
 
+# Next.js
+.next/
+
 # CI artifacts
 node_modules/
 *.sarif
