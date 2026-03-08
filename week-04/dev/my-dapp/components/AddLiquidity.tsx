@@ -31,20 +31,37 @@ export function AddLiquidity() {
   const [amount, setAmount] = useState('1000');
   const [step, setStep] = useState<Step>('approve0');
 
-  const { writeContract, data: hash, isPending, reset } = useWriteContract();
-  const { isSuccess } = useWaitForTransactionReceipt({ hash });
+  const {
+    writeContract,
+    data: hash,
+    isPending,
+    error: writeError,
+    reset,
+  } = useWriteContract();
+
+  const {
+    data: receipt,
+    isLoading: isConfirming,
+    error: receiptError,
+  } = useWaitForTransactionReceipt({ hash });
+
+  const [mintHash, setMintHash] = useState<`0x${string}` | undefined>();
 
   useEffect(() => {
-    if (isSuccess) {
+    if (receipt && hash) {
       if (step === 'approve0') {
         reset();
         setStep('approve1');
       } else if (step === 'approve1') {
         reset();
         setStep('mint');
+      } else if (step === 'mint') {
+        setMintHash(hash);
       }
     }
-  }, [isSuccess, step, reset]);
+  }, [receipt, hash, step, reset]);
+
+  const error = writeError || receiptError;
 
   const handleClick = () => {
     if (step === 'approve0') {
@@ -118,12 +135,28 @@ export function AddLiquidity() {
 
       <button
         onClick={handleClick}
-        disabled={isPending}
+        disabled={isPending || isConfirming || !!mintHash}
         className="w-full py-2.5 bg-[#F5A623] hover:bg-[#e09515] text-[#2c2c2e] text-sm font-semibold rounded-md transition-colors disabled:bg-[#4a4a4c] disabled:text-[#777] disabled:cursor-not-allowed"
       >
-        {isPending ? '서명 대기 중...' : info.label}
+        {isPending ? '서명 대기 중...' : isConfirming ? '트랜잭션 확인 중...' : info.label}
       </button>
       <p className="text-[10px] text-[#888] mt-1.5 text-center">{info.desc}</p>
+
+      {error && (
+        <div className="mt-2 p-2.5 bg-[#3a2020] border border-[#5a3030] rounded-md">
+          <p className="text-xs text-[#ff6b6b]">오류 발생</p>
+          <p className="text-[10px] text-[#cc8888] mt-0.5 break-all">
+            {(error as Error).message?.slice(0, 200)}
+          </p>
+        </div>
+      )}
+
+      {mintHash && (
+        <div className="mt-2 p-2.5 bg-[#333335] border border-[#4a4a4c] rounded-md">
+          <p className="text-xs text-[#ddd]">유동성 공급 완료</p>
+          <p className="text-[10px] text-[#888] font-mono mt-0.5 break-all">TX: {mintHash}</p>
+        </div>
+      )}
     </div>
   );
 }
