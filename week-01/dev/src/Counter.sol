@@ -14,6 +14,12 @@ contract Counter {
     uint256 public count;
 
     // ============================================================
+    // 이벤트 (Events) - 추가 과제용!
+    // ============================================================
+    /// @notice 카운트가 변경될 때마다 프론트엔드에 알려주는 이벤트입니다.
+    event CountChanged(uint256 newCount);
+
+    // ============================================================
     // 읽기 함수 (View Functions)
     // ============================================================
 
@@ -33,6 +39,8 @@ contract Counter {
         // TODO: count를 1 증가시키세요
         // 힌트: count += 1; 또는 count = count + 1; 또는 count++;
         count++;
+        // 상태 변경 후 이벤트 발생
+        emit CountChanged(count);
     }
 
     /// @notice 카운트를 1 감소시킵니다
@@ -43,6 +51,8 @@ contract Counter {
         // 힌트: require(count > 0, "Count cannot go below zero");
         require(count > 0, "Count cannot go below zero");
         count--;
+        // 상태 변경 후 이벤트 발생
+        emit CountChanged(count);
     }
 
     /// @notice 카운트를 0으로 초기화합니다
@@ -51,5 +61,7 @@ contract Counter {
         // TODO: count를 0으로 초기화하세요
         // 힌트: count = 0;
         count = 0;
+        // 상태 변경 후 이벤트 발생
+        emit CountChanged(count);
     }
 }
