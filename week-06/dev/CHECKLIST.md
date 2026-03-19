@@ -8,21 +8,21 @@
 
 ### Smart Contract
 
-- [ ] Solidity 0.8.26 이상 사용
-- [ ] 최소 1개 이상의 상태 변수
-- [ ] 최소 2개 이상의 public/external 함수
-- [ ] 모든 상태 변경 함수에 이벤트 발생
-- [ ] Foundry 테스트 작성 (최소 5개 테스트)
-- [ ] CEI 패턴 또는 ReentrancyGuard 적용 (해당 시)
+- [x] Solidity 0.8.26 이상 사용
+- [x] 최소 1개 이상의 상태 변수
+- [x] 최소 2개 이상의 public/external 함수
+- [x] 모든 상태 변경 함수에 이벤트 발생
+- [x] Foundry 테스트 작성 (최소 5개 테스트)
+- [x] CEI 패턴 또는 ReentrancyGuard 적용 (해당 시)
 
 ### Frontend
 
-- [ ] Next.js App Router 사용
-- [ ] wagmi + RainbowKit으로 지갑 연결
-- [ ] 컨트랙트 상태 읽기 (useReadContract)
-- [ ] 컨트랙트 상태 쓰기 (useWriteContract)
-- [ ] 트랜잭션 대기 상태 표시 (pending indicator)
-- [ ] 에러 처리 및 사용자 피드백
+- [x] Next.js App Router 사용
+- [x] wagmi + RainbowKit으로 지갑 연결
+- [x] 컨트랙트 상태 읽기 (useReadContract)
+- [x] 컨트랙트 상태 쓰기 (useWriteContract)
+- [x] 트랜잭션 대기 상태 표시 (pending indicator)
+- [x] 에러 처리 및 사용자 피드백
 
 ### Deployment
 
@@ -87,12 +87,12 @@ week-06/dev/
 
 ## 평가 기준
 
-| 항목 | 비중 | 설명 |
-|------|------|------|
-| 기술 요구사항 | 40% | 체크리스트 충족도 |
-| 기능 요구사항 | 30% | 사용자 관점에서 완성도 |
-| 코드 품질 | 20% | 주석, 네이밍, 구조 |
-| 창의성 | 10% | 독창적인 아이디어 가산점 |
+| 항목          | 비중 | 설명                     |
+| ------------- | ---- | ------------------------ |
+| 기술 요구사항 | 40%  | 체크리스트 충족도        |
+| 기능 요구사항 | 30%  | 사용자 관점에서 완성도   |
+| 코드 품질     | 20%  | 주석, 네이밍, 구조       |
+| 창의성        | 10%  | 독창적인 아이디어 가산점 |
 
 ---
 
