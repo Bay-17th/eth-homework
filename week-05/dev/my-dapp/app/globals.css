@@ -1,0 +1,138 @@
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #d1d5db;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #111827;
+}
+
+/* 바깥 배경 */
+.phone-preview-bg {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+/* 휴대폰 외곽 프레임 */
+.phone-frame {
+  width: 390px;
+  height: 844px;
+  background: #111827;
+  border-radius: 36px;
+  padding: 10px;
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.28),
+    0 10px 20px rgba(0, 0, 0, 0.16);
+  position: relative;
+}
+
+/* 상단 노치 */
+.phone-frame::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 28px;
+  background: #000;
+  border-radius: 20px;
+  z-index: 3;
+}
+
+/* 실제 앱이 그려지는 화면 */
+.phone-screen {
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  border-radius: 28px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 상단 헤더 */
+.app-header {
+  padding: 56px 20px 16px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* 콘텐츠 */
+.app-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  background: #f9fafb;
+}
+
+/* 모바일 실제 화면에서는 프레임 제거 */
+@media (max-width: 480px) {
+  .phone-preview-bg {
+    padding: 0;
+    background: #ffffff;
+  }
+
+  .phone-frame {
+    width: 100%;
+    height: 100dvh;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+    background: #ffffff;
+  }
+
+  .phone-frame::before {
+    display: none;
+  }
+
+  .phone-screen {
+    border-radius: 0;
+    min-height: 100dvh;
+  }
+
+  .app-header {
+    padding-top: calc(env(safe-area-inset-top) + 16px);
+  }
+
+  .app-content {
+    padding-bottom: calc(env(safe-area-inset-bottom) + 20px);
+  }
+}
+
+/* number input의 위아래 화살표(스피너) 숨기기 */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield; /* 파이어폭스 대응 */
+  appearance: textfield;
+}
