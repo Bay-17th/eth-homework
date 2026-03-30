@@ -1,120 +1,78 @@
-# Week 6: 최종 프로젝트 - 나만의 dApp
+# 🚀 프로젝트: ETH Price Prediction dApp (ETH 바이너리)
 
-6주간 배운 내용을 총동원하여 나만의 dApp을 만들어보세요!
+Solidity, Foundry, Next.js, wagmi를 총동원하여 개발한 **실시간 이더리움 가격 예측 게임**입니다. Pyth Network 오라클을 통해 실시간 데이터를 가져오며, 자동 정산 봇을 통해 사용자 편의성을 극대화했습니다.
 
-## 개요
+## 📝 프로젝트 개요
+사용자가 특정 시간(1, 4, 24시간) 뒤의 이더리움 가격이 현재보다 높을지(UP) 낮을지(DOWN) 예측하여 ETH를 베팅하는 서비스입니다. 예측 성공 시 베팅금의 2배를 보상으로 받습니다.
 
-**자유 주제**로 dApp을 개발합니다. 컨트랙트부터 프론트엔드까지 직접 구현하고, Sepolia 테스트넷에 배포합니다.
+- **배포 네트워크:** Sepolia Testnet
+- **컨트랙트 주소:** `0x5c81732cb2a0B3010e60D7df342eC1933F7Fca4b` (여기에 실제 배포한 컨트랙트 주소를 적어주세요)
+- **실시간 가격 데이터:** [Pyth Network Oracle](https://pyth.network/)
 
-**목표:**
-- 스마트 컨트랙트 설계 및 구현
-- Foundry로 테스트 작성
-- wagmi + RainbowKit으로 프론트엔드 연동
-- Sepolia 배포 및 검증
+## ✨ 주요 기능
+- **실시간 시세 확인:** Pyth Network를 연동하여 2초마다 갱신되는 이더리움 가격 UI 제공.
+- **예측 베팅:** 사용자가 상승(UP) 또는 하락(DOWN)에 ETH를 베팅 (최소 0.01 ~ 최대 0.1 ETH).
+- **자동 정산 시스템 (Bot):** EC2 서버에서 구동되는 봇이 베팅 만료 시간을 감시하고 자동으로 결과를 정산.
+- **투명한 결과 확인:** 스마트 컨트랙트에 저장된 `startPrice`와 `endPrice`를 비교하여 승패를 투명하게 공개.
+- **히스토리 관리:** 사용자의 과거 베팅 내역, 시작/종료 시간, 결과 및 수익률 확인 가능.
 
-## 체크리스트
+## 🛠 기술 스택
+- **Smart Contract:** Solidity 0.8.26, Pyth SDK (Oracle 연동)
+- **Frontend:** Next.js, wagmi, RainbowKit, Viem
+- **Backend (Bot):** Node.js, ethers.js v6, PM2 (EC2 배포)
+- **Tools:** Foundry (Test), Vercel (Deployment)
 
-**반드시 [CHECKLIST.md](./CHECKLIST.md)의 모든 필수 항목을 충족해야 합니다.**
+## 🚀 설치 방법 (Installation)
 
-주요 항목:
-- Smart Contract: Solidity 0.8.26+, 상태 변수, public 함수, 이벤트, 테스트 5개+
-- Frontend: Next.js, wagmi, RainbowKit, 컨트랙트 연동, 에러 처리
-- Deployment: Sepolia 배포, 컨트랙트 주소 README 기재
+이 프로젝트는 **Foundry**(스마트 컨트랙트)와 **Next.js**(프론트엔드), 그리고 **Node.js**(자동 정산 봇)로 구성되어 있습니다.
 
-## 아이디어 예시
+### 1. 필수 요구 사항 (Prerequisites)
+- **Node.js**: v18.x 이상
+- **Foundry**: [설치 가이드](https://book.getfoundry.sh/getting-started/installation) 참조
+- **지갑**: MetaMask (Sepolia 네트워크 설정 및 테스트용 ETH 필요)
+- **오라클**: [Pyth Network](https://pyth.network/) (Sepolia Price Feed ID 활용)
 
-아이디어가 떠오르지 않는다면 아래 예시를 참고하세요:
+## 🚀 설치 및 실행 방법 (Installation & Setup)
 
-### 1. 간단한 투표 시스템
-- 후보자 등록
-- 투표하기 (1인 1표)
-- 결과 조회
+이 프로젝트는 **Foundry**(스마트 컨트랙트)와 **Next.js**(프론트엔드), 그리고 **Node.js**(자동 정산 봇)로 구성된 모노레포 구조입니다. 프로젝트 폴더(`week-06/dev`) 루트 경로에서 아래 과정을 진행합니다.
 
-```solidity
-// 핵심 기능
-mapping(address => bool) public hasVoted;
-mapping(uint256 => uint256) public votes;
-function vote(uint256 candidateId) external { ... }
+### 1. 필수 요구 사항
+- **Node.js**: v18.x 이상
+- **Foundry**: [설치 가이드](https://book.getfoundry.sh/getting-started/installation) 참조
+- **지갑**: MetaMask (Sepolia 네트워크 설정 및 테스트용 ETH 필요)
+
+### 2. 실행 방법
+```bash
+#스마트 컨트랙트
+# 의존성 라이브러리 설치 (Pyth SDK 등)
+forge install
+
+# 컨트랙트 컴파일
+forge build
+
+# 단위 테스트 실행 (핵심 로직 테스트)
+forge test -vv
+
+# 단위 테스트 실행 (핵심 로직 테스트)
+forge script script/DeployETHPrediction.s.sol --rpc-url $SEPOLIA_RPC_URL --private-key $PRIVATE_KEY --broadcast
+
+#프론트엔드
+# 의존성 설치 (버전 충돌 방지를 위해 legacy-peer-deps 옵션 사용)
+npm install --legacy-peer-deps
+
+# 로컬 개발 서버 실행
+npm run dev
+
+# 백엔드 : 봇이 위치한 폴더로 이동 (예: 루트 경로의 backend 폴더)
+# 필수 패키지 설치
+npm install dotenv ethers @pythnetwork/pyth-common-js
+
+# 봇 실행 (PM2를 이용한 무중단 운영)
+pm2 start bot.js --name "eth-prediction-bot"
 ```
 
-### 2. 기부/펀딩 컨트랙트
-- 목표 금액 설정
-- ETH 기부하기
-- 목표 달성 시 수령
+## 링크
+[배포 URL] (https://bay-eth-prediction.vercel.app/)
 
-```solidity
-// 핵심 기능
-uint256 public goal;
-function donate() external payable { ... }
-function withdraw() external { ... }
-```
-
-### 3. 메시지 저장소
-- 메시지 작성 (on-chain)
-- 메시지 목록 조회
-- 작성자별 필터링
-
-```solidity
-// 핵심 기능
-struct Message { address author; string content; uint256 timestamp; }
-Message[] public messages;
-function post(string calldata content) external { ... }
-```
-
-### 4. 간단한 NFT 민팅
-- ERC721 기본 구현
-- 민팅 기능
-- 소유자 확인
-
-```solidity
-// 핵심 기능 (OpenZeppelin 사용 가능)
-function mint() external { ... }
-function tokenURI(uint256 tokenId) public view returns (string memory) { ... }
-```
-
-### 5. 에스크로 컨트랙트
-- 구매자가 ETH 예치
-- 판매자가 배송 후 확인
-- 구매자 확인 후 ETH 지급
-
-```solidity
-// 핵심 기능
-enum State { Created, Funded, Shipped, Completed }
-State public state;
-function fund() external payable { ... }
-function confirmReceived() external { ... }
-```
-
-## 참고 자료
-
-- [최종 프로젝트 상세 가이드](/eth-materials/week-06/dev/final-project.md)
-- [wagmi 가이드](/eth-materials/week-04/dev/wagmi-basics.md)
-- [RainbowKit 가이드](/eth-materials/week-05/dev/rainbowkit-guide.md)
-- [프론트엔드 템플릿](/eth-materials/resources/frontend-template/)
-
-## 제출 방법
-
-1. `week-06/dev/` 폴더에 프로젝트 코드 작성
-2. README.md에 프로젝트 설명, 기술 스택, 컨트랙트 주소 기재
-3. [CHECKLIST.md](./CHECKLIST.md)를 PR 본문에 복사하고 완료 항목 체크
-4. PR 생성
-
-## 제출 마감
-
-**마감일: [TBD]**
-
-마감 후에는 PR을 생성할 수 없습니다. 여유를 두고 미리 제출하세요!
-
-## 발표
-
-최종 발표에서 프로젝트를 시연합니다:
-- 5분 발표 + 2분 Q&A
-- 데모 시연 필수
-- 코드 설명 선택
-
----
-
-> **응원의 말씀:**
-> 6주간 열심히 달려왔습니다. 마지막 프로젝트는 여러분이 배운 모든 것을 보여줄 기회입니다.
-> 완벽하지 않아도 괜찮습니다. 도전하고, 실패하고, 배우는 과정 자체가 가치 있습니다.
-> 화이팅!
+## 추가사항
+가급적 TRUST WALLET으로 연결하시는것을 추천합니다
