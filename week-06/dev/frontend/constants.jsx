@@ -1,4 +1,4 @@
-export const CONTRACT_ADDRESS = "0x5c81732cb2a0B3010e60D7df342eC1933F7Fca4b";
+export const CONTRACT_ADDRESS = process.env.CONTRACT_ADDRESS;
 
 export const CONTRACT_ABI = [
   {
