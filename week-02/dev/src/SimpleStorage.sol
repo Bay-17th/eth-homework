@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity 0.8.26;
+pragma solidity 0.8.34;
 
 /// @title SimpleStorage - Week 2 과제
 /// @notice ETH를 입금하고 출금하는 간단한 저장소 컨트랙트입니다.
@@ -52,6 +52,10 @@ contract SimpleStorage {
         // 힌트:
         // balances[msg.sender] += msg.value;
         // emit Deposited(msg.sender, msg.value);
+
+        balances[msg.sender] += msg.value;
+        emit Deposited(msg.sender, msg.value);
+        return;
     }
 
     /// @notice ETH를 출금합니다
@@ -69,5 +73,11 @@ contract SimpleStorage {
         // balances[msg.sender] -= amount;
         // payable(msg.sender).transfer(amount);
         // emit Withdrawn(msg.sender, amount);
+
+        require(balances[msg.sender] >= amount, "Insufficient balance");
+        balances[msg.sender] -= amount;
+        payable(msg.sender).transfer(amount);
+        emit Withdrawn(msg.sender, amount);
+        return;
     }
 }
