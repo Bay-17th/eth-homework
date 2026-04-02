@@ -1,0 +1,39 @@
+{
+  "name": "block",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.typecheck.json --noEmit",
+    "contract:build": "forge build",
+    "contract:test": "forge test",
+    "contract:compile": "hardhat compile",
+    "contract:deploy:sepolia": "hardhat run scripts/deploy-arena-escrow.ts --network sepolia"
+  },
+  "dependencies": {
+    "@rainbow-me/rainbowkit": "^2.2.10",
+    "@tanstack/react-query": "^5.91.2",
+    "next": "16.2.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "viem": "^2.47.5",
+    "wagmi": "^2.9.0"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-viem": "^3.0.4",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "dotenv": "^17.3.1",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.0",
+    "hardhat": "^3.2.0",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
