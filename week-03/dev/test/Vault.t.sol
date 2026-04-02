@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity 0.8.26;
+pragma solidity 0.8.34;
 
 import {Test, console} from "forge-std/Test.sol";
 import {Vault} from "../src/Vault.sol";

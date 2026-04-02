@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity 0.8.26;
+pragma solidity 0.8.34;
 
 /// @title Vault (취약한 버전 - 교육용)
 /// @author Bay-17th Ethereum Study
