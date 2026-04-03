@@ -8,26 +8,26 @@
 
 ### Smart Contract
 
-- [ ] Solidity 0.8.26 이상 사용
-- [ ] 최소 1개 이상의 상태 변수
-- [ ] 최소 2개 이상의 public/external 함수
-- [ ] 모든 상태 변경 함수에 이벤트 발생
-- [ ] Foundry 테스트 작성 (최소 5개 테스트)
-- [ ] CEI 패턴 또는 ReentrancyGuard 적용 (해당 시)
+- [x] Solidity 0.8.26 이상 사용 (`pragma solidity ^0.8.26`)
+- [x] 최소 1개 이상의 상태 변수 (cooldowns, usedRequestIds, epochData 등)
+- [x] 최소 2개 이상의 public/external 함수 (drip, pause, unpause, emergencyWithdraw, setDripAmount 등)
+- [x] 모든 상태 변경 함수에 이벤트 발생 (Dripped, Paused, Unpaused, EmergencyWithdraw)
+- [x] Foundry 테스트 작성 (최소 5개 테스트) — 13개 작성, 전부 통과
+- [x] CEI 패턴 적용 (상태 업데이트 후 외부 호출)
 
 ### Frontend
 
-- [ ] Next.js App Router 사용
-- [ ] wagmi + RainbowKit으로 지갑 연결
-- [ ] 컨트랙트 상태 읽기 (useReadContract)
-- [ ] 컨트랙트 상태 쓰기 (useWriteContract)
-- [ ] 트랜잭션 대기 상태 표시 (pending indicator)
-- [ ] 에러 처리 및 사용자 피드백
+- [x] Next.js App Router 사용
+- [x] wagmi + RainbowKit으로 지갑 연결 (`ConnectButton.Custom`, `useAccount`)
+- [x] 컨트랙트 상태 읽기 — API를 통해 faucet status 조회 (`/api/v1/faucet/status`)
+- [x] 컨트랙트 상태 쓰기 — `useSignTypedData`로 EIP-712 서명 후 relay가 대신 트랜잭션 전송 (gasless relay 패턴)
+- [x] 트랜잭션 대기 상태 표시 (4단계 step indicator: Challenge → Sign → Submit → Confirm)
+- [x] 에러 처리 및 사용자 피드백 (에러 코드별 메시지, Retry 버튼)
 
 ### Deployment
 
-- [ ] Sepolia 테스트넷에 배포
-- [ ] 배포된 컨트랙트 주소 README에 기재
+- [x] Sepolia 테스트넷에 배포
+- [x] 배포된 컨트랙트 주소 README에 기재
 - [ ] Etherscan에서 컨트랙트 검증 (선택)
 
 ---
@@ -36,17 +36,17 @@
 
 ### User Flow
 
-- [ ] 지갑 연결 기능
-- [ ] 메인 기능 1개 이상 (예: 토큰 전송, 투표, 기록 저장)
-- [ ] 사용자 잔액 또는 상태 표시
-- [ ] 트랜잭션 히스토리 또는 결과 표시
+- [x] 지갑 연결 기능 (RainbowKit ConnectButton)
+- [x] 메인 기능 1개 이상 — EIP-712 서명으로 테스트 토큰 claim
+- [x] 사용자 잔액 또는 상태 표시 (claim 가능 여부, drip amount, 다음 claim 가능 시간)
+- [x] 트랜잭션 히스토리 또는 결과 표시 (claim 완료 후 txHash 및 Explorer 링크)
 
 ### UX/UI
 
-- [ ] 반응형 레이아웃 (모바일/데스크톱)
-- [ ] 로딩 상태 표시
-- [ ] 에러 메시지 표시
-- [ ] 한국어 UI (선택)
+- [x] 반응형 레이아웃 (모바일/데스크톱)
+- [x] 로딩 상태 표시 (spinner + 단계별 메시지)
+- [x] 에러 메시지 표시 (에러 코드별 한글 메시지)
+- [x] 한국어 UI (선택)
 
 ---
 

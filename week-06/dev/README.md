@@ -1,120 +1,130 @@
-# Week 6: 최종 프로젝트 - 나만의 dApp
+# Week 6 최종 프로젝트: EIP-712 Relay Faucet
 
-6주간 배운 내용을 총동원하여 나만의 dApp을 만들어보세요!
+## 프로젝트 소개
 
-## 개요
+EIP-712 Typed Data Signature를 활용한 gasless relay faucet입니다.
 
-**자유 주제**로 dApp을 개발합니다. 컨트랙트부터 프론트엔드까지 직접 구현하고, Sepolia 테스트넷에 배포합니다.
+사용자는 지갑으로 EIP-712 서명만 하면, 실제 트랜잭션은 relay 계층(worker)이 대신 전송합니다. 브라우저는 gas를 지불하지 않으며, relay key는 worker 컨테이너에만 존재합니다.
 
-**목표:**
-- 스마트 컨트랙트 설계 및 구현
-- Foundry로 테스트 작성
-- wagmi + RainbowKit으로 프론트엔드 연동
-- Sepolia 배포 및 검증
+**Live Demo:** http://52.79.205.207
 
-## 체크리스트
-
-**반드시 [CHECKLIST.md](./CHECKLIST.md)의 모든 필수 항목을 충족해야 합니다.**
-
-주요 항목:
-- Smart Contract: Solidity 0.8.26+, 상태 변수, public 함수, 이벤트, 테스트 5개+
-- Frontend: Next.js, wagmi, RainbowKit, 컨트랙트 연동, 에러 처리
-- Deployment: Sepolia 배포, 컨트랙트 주소 README 기재
-
-## 아이디어 예시
-
-아이디어가 떠오르지 않는다면 아래 예시를 참고하세요:
-
-### 1. 간단한 투표 시스템
-- 후보자 등록
-- 투표하기 (1인 1표)
-- 결과 조회
-
-```solidity
-// 핵심 기능
-mapping(address => bool) public hasVoted;
-mapping(uint256 => uint256) public votes;
-function vote(uint256 candidateId) external { ... }
-```
-
-### 2. 기부/펀딩 컨트랙트
-- 목표 금액 설정
-- ETH 기부하기
-- 목표 달성 시 수령
-
-```solidity
-// 핵심 기능
-uint256 public goal;
-function donate() external payable { ... }
-function withdraw() external { ... }
-```
-
-### 3. 메시지 저장소
-- 메시지 작성 (on-chain)
-- 메시지 목록 조회
-- 작성자별 필터링
-
-```solidity
-// 핵심 기능
-struct Message { address author; string content; uint256 timestamp; }
-Message[] public messages;
-function post(string calldata content) external { ... }
-```
-
-### 4. 간단한 NFT 민팅
-- ERC721 기본 구현
-- 민팅 기능
-- 소유자 확인
-
-```solidity
-// 핵심 기능 (OpenZeppelin 사용 가능)
-function mint() external { ... }
-function tokenURI(uint256 tokenId) public view returns (string memory) { ... }
-```
-
-### 5. 에스크로 컨트랙트
-- 구매자가 ETH 예치
-- 판매자가 배송 후 확인
-- 구매자 확인 후 ETH 지급
-
-```solidity
-// 핵심 기능
-enum State { Created, Funded, Shipped, Completed }
-State public state;
-function fund() external payable { ... }
-function confirmReceived() external { ... }
-```
-
-## 참고 자료
-
-- [최종 프로젝트 상세 가이드](/eth-materials/week-06/dev/final-project.md)
-- [wagmi 가이드](/eth-materials/week-04/dev/wagmi-basics.md)
-- [RainbowKit 가이드](/eth-materials/week-05/dev/rainbowkit-guide.md)
-- [프론트엔드 템플릿](/eth-materials/resources/frontend-template/)
-
-## 제출 방법
-
-1. `week-06/dev/` 폴더에 프로젝트 코드 작성
-2. README.md에 프로젝트 설명, 기술 스택, 컨트랙트 주소 기재
-3. [CHECKLIST.md](./CHECKLIST.md)를 PR 본문에 복사하고 완료 항목 체크
-4. PR 생성
-
-## 제출 마감
-
-**마감일: [TBD]**
-
-마감 후에는 PR을 생성할 수 없습니다. 여유를 두고 미리 제출하세요!
-
-## 발표
-
-최종 발표에서 프로젝트를 시연합니다:
-- 5분 발표 + 2분 Q&A
-- 데모 시연 필수
-- 코드 설명 선택
+**Source:** https://github.com/summersurf0452/eip712-relayer-faucet
 
 ---
 
-> **응원의 말씀:**
-> 6주간 열심히 달려왔습니다. 마지막 프로젝트는 여러분이 배운 모든 것을 보여줄 기회입니다.
-> 완벽하지 않아도 괜찮습니다. 도전하고, 실패하고, 배우는 과정 자체가 가치 있습니다.
-> 화이팅!
+## 기술 스택
+
+| Layer | Stack |
+|---|---|
+| Smart Contract | Solidity 0.8.26, OpenZeppelin v5, Foundry |
+| API | Fastify, TypeScript, Prisma, PostgreSQL |
+| Worker | Node.js, TypeScript, viem |
+| Frontend | Next.js 15, React 19, wagmi, RainbowKit, viem |
+| Infra | Docker Compose, nginx, AWS EC2 |
+
+---
+
+## 배포된 컨트랙트 주소 (Sepolia)
+
+| Contract | Address |
+|---|---|
+| TestToken (ERC20) | `0x0A8582CaB8562955c986297708C47B9f9f434aC6` |
+| Faucet | `0x9C48d73282f5AD00fBc3827D479F18E7BE8F9f2d` |
+
+---
+
+## 아키텍처
+
+```
+Browser → API → PostgreSQL → Worker → Faucet Contract → TestToken
+   ↑        ↑                   ↑
+서명만    검증·큐잉          broadcast
+```
+
+- **Frontend**: EIP-712 서명 요청, claim 상태 polling
+- **API**: challenge 발급, 서명 검증, claim 큐잉
+- **Worker**: DB polling → simulateContract → sendTransaction → receipt 확인
+- **Contract**: onchain cooldown, epoch budget, requestId 중복 방지
+
+---
+
+## Smart Contract
+
+### TestToken.sol
+- ERC20 토큰 (18 decimals)
+- `MINTER_ROLE`을 가진 주소만 mint 가능
+- Faucet 배포 시 Faucet 컨트랙트에 minter 권한 부여
+
+### Faucet.sol
+- `drip(address recipient, bytes32 requestId)`: relay 주소만 호출 가능
+- onchain cooldown (지갑당 24시간), epoch budget (1 epoch당 최대 지급량)
+- `requestId` 기반 중복 방지
+- `PAUSER_ROLE` / `ADMIN_ROLE` 분리
+- CEI 패턴 적용
+
+---
+
+## Foundry 테스트 (13개)
+
+```bash
+forge test --match-path "week-06/dev/test/*" -v
+```
+
+| 테스트 | 설명 |
+|---|---|
+| test_drip_success | 정상 drip 성공 |
+| test_drip_reverts_when_not_relayer | relayer 아닌 주소 차단 |
+| test_drip_reverts_on_cooldown | cooldown 중 재요청 차단 |
+| test_drip_reverts_on_duplicate_requestId | 동일 requestId 중복 차단 |
+| test_drip_reverts_on_epoch_budget_exceeded | epoch 예산 초과 차단 |
+| test_drip_reverts_on_insufficient_balance | 잔액 부족 차단 |
+| test_drip_reverts_when_paused | pause 상태에서 차단 |
+| test_drip_succeeds_after_cooldown | cooldown 후 재요청 성공 |
+| test_drip_succeeds_after_epoch_rollover | epoch rollover 후 재요청 성공 |
+| test_pause_reverts_when_not_pauser | pauser 아닌 주소 pause 차단 |
+| test_emergencyWithdraw_success | 긴급 출금 성공 |
+| test_emergencyWithdraw_reverts_when_not_admin | admin 아닌 주소 출금 차단 |
+| test_emergencyWithdraw_reverts_when_not_paused | pause 아닌 상태에서 출금 차단 |
+
+---
+
+## Frontend
+
+`frontend/` 디렉토리에 Next.js 15 + wagmi + RainbowKit 기반 프론트엔드 소스가 있습니다.
+
+주요 파일:
+- `frontend/src/app/faucet-panel.tsx` — 핵심 UI, EIP-712 서명 흐름
+- `frontend/src/lib/wagmi.ts` — wagmi config
+- `frontend/src/lib/api.ts` — API client
+- `frontend/src/app/providers.tsx` — WagmiProvider, RainbowKitProvider
+
+wagmi hooks 사용:
+- `useAccount` — 지갑 연결 상태
+- `useSignTypedData` — EIP-712 서명 (useWriteContract 대신 서명만 수행, relay가 tx 전송)
+- `ConnectButton.Custom` (RainbowKit) — 커스텀 지갑 연결 UI
+
+> 이 프론트엔드는 monorepo(`@eip712-faucet/shared` 패키지 의존)로 구성되어 있습니다.
+> 전체 실행은 https://github.com/summersurf0452/eip712-relayer-faucet 를 참고하세요.
+
+---
+
+## 로컬 실행
+
+```bash
+git clone https://github.com/summersurf0452/eip712-relayer-faucet
+cd eip712-relayer-faucet
+pnpm install
+cp .env.example .env
+pnpm db:generate && pnpm db:migrate
+pnpm dev:api && pnpm dev:worker && pnpm dev:frontend
+```
+
+---
+
+## 배운 점
+
+- EIP-712 typed data signature 구조 (domain, types, message)
+- gasless relay 패턴 — 서명과 트랜잭션 전송 주체 분리
+- onchain/off-chain 이중 검증 (CEI, epoch budget, cooldown)
+- worker의 lease-based 선점 처리 (SELECT FOR UPDATE SKIP LOCKED)
+- Docker Compose 멀티 서비스 배포, nginx reverse proxy
