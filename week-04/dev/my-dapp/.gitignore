@@ -6,7 +6,7 @@ yarn-error.log*
 .pnpm-debug.log*
 dist/
 build/
-.next/
+.next/*
 
 
 # --- 시스템 파일 ---
