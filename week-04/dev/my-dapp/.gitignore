@@ -8,18 +8,6 @@ dist/
 build/
 .next/
 
-# --- Foundry 관련 ---
-out/
-cache/
-broadcast/
-lib/
-
-# --- 보안 및 환경 설정 (매우 중요) ---
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
 
 # --- 시스템 파일 ---
 .DS_Store
